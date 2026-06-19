@@ -11,12 +11,12 @@ RamSnapshot readRamUsages() {
     RamSnapshot ramValues;
     std::ifstream file("/proc/meminfo");
     std::string line;
+    int found = 0;
     while (std::getline(file, line)) {   
         std::istringstream ss(line);
         std::string key;
         long value;
         ss >> key >> value;
-        int found = 0;
         if (key == "MemTotal:") {
             ramValues.total = value;
             found++;
