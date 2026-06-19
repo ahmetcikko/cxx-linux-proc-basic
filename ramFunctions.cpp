@@ -38,18 +38,19 @@ RamSnapshot readRamUsages() {
     return ramValues;
 }
 void printRamUsages() {
+    constexpr double KB_TO_GB = 1024.0 * 1024.0;
     while (true) {
         auto currentRamUsages = readRamUsages();
-        std::this_thread::sleep_for(std::chrono::milliseconds(1500));
-        double ramUsed = ((double) (currentRamUsages.total - currentRamUsages.available)) / 1024 / 1024;
-        double ramAvailable = ((double) currentRamUsages.available) / 1024 / 1024;
-        double ramUsedPercentage = (ramUsed / ((double) (currentRamUsages.total) / 1024 / 1024)) * 100;
-        double ramAvailablePercentage = (ramAvailable / ((double) (currentRamUsages.total) / 1024 / 1024)) * 100;
+        double ramUsed = ((double) (currentRamUsages.total - currentRamUsages.available)) / KB_TO_GB;
+        double ramAvailable = ((double) currentRamUsages.available) / KB_TO_GB;
+        double ramUsedPercentage = (ramUsed / ((double) (currentRamUsages.total) / KB_TO_GB)) * 100;
+        double ramAvailablePercentage = (ramAvailable / ((double) (currentRamUsages.total) / KB_TO_GB)) * 100;
         std::print("RAM Used: {:.1f}GB - {:.1f}% / RAM Available: {:.1f}GB - {:.1f}%\n--------------------\n", ramUsed, ramUsedPercentage, ramAvailable, ramAvailablePercentage);
-        double swapUsed = ((double) (currentRamUsages.swapTotal - currentRamUsages.swapAvailable)) / 1024 / 1024;
-        double swapAvailable = ((double) currentRamUsages.swapAvailable) / 1024 / 1024;
-        double swapUsedPercentage = (swapUsed / ((double) (currentRamUsages.swapTotal) / 1024 / 1024)) * 100;
-        double swapAvailablePercentage = (swapAvailable / ((double) (currentRamUsages.swapTotal) / 1024 / 1024)) * 100;
+        double swapUsed = ((double) (currentRamUsages.swapTotal - currentRamUsages.swapAvailable)) / KB_TO_GB;
+        double swapAvailable = ((double) currentRamUsages.swapAvailable) / KB_TO_GB;
+        double swapUsedPercentage = (swapUsed / ((double) (currentRamUsages.swapTotal) / KB_TO_GB)) * 100;
+        double swapAvailablePercentage = (swapAvailable / ((double) (currentRamUsages.swapTotal) / KB_TO_GB)) * 100;
         std::print("Swap Memory Used: {:.1f}GB - {:.1f}% / Swap Memory Available: {:.1f}GB - {:.1f}%\n--------------------\n", swapUsed, swapUsedPercentage, swapAvailable, swapAvailablePercentage);
+        std::this_thread::sleep_for(std::chrono::milliseconds(1500));
     }
 }
